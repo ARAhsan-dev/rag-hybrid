@@ -1,0 +1,30 @@
+QuickRAG - commands (run in PowerShell, one per line - do not use &&)
+
+1. cd into this folder
+   cd C:\path\to\THIS_FOLDER
+
+2. Create the virtual environment (once)
+   python -m venv venv
+
+3. Activate it
+   .\venv\Scripts\Activate.ps1
+   (if blocked: Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned)
+
+4. Install packages (once)
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+
+5. Create your .env file
+   copy .env.example .env
+   then open .env and paste your key:  GROQ_API_KEY=...
+
+6a. Command-line demo (shows every stage)
+   python demo.py
+
+6b. Or start the API server
+   uvicorn standalone:app --reload --host 0.0.0.0 --port 8000
+   http://localhost:8000/docs   (upload + query)
+   http://localhost:8000/health
+
+Stop the server: CTRL + C        Leave the venv: deactivate
+Note: the first run downloads the embedding model (and the reranker for Hybrid).
